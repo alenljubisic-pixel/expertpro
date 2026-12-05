@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
 import InstallPrompt from "@/components/layout/InstallPrompt";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -83,6 +84,7 @@ export default function RootLayout({
         {children}
         <InstallPrompt />
         <Analytics />
+        <AnalyticsProvider />
       </body>
     </html>
   );
