@@ -1,0 +1,9 @@
+# ExpertPro analytics rollout — NOT approved for production
+
+Feature flag NEXT_PUBLIC_ENABLE_GTM defaults to disabled. Do not enable in production or merge until reviewed. Preview must use a separate test container/property or Tag Assistant with no production collection.
+
+GTM-KBWZSP6F must route to G-R4HREWPC2E only after consent. Inspect all existing tags, triggers and destinations. Disable automatic page views (send_page_view=false), enhanced measurement, Google Signals, user-provided data and ads personalization. No advertising tags. Use manually emitted page_view only with allowlisted route templates, fixed titles and sanitized referrer (never raw URL/query/hash). Until this is implemented, keep all GA4 tags disabled. Verify network payloads including automatically populated fields and GTM script requests. Review referrer policy and Vercel Analytics separately. Consent withdrawal must clear analytics cookies and be tested across tabs; current reload is only a starting point.
+
+Business events: map expertpro_sign_up, expertpro_login, expertpro_view_job, expertpro_job_published, expertpro_job_application, expertpro_generate_lead, expertpro_profile_completed to GA4 names without prefix. No user IDs, email, CV, free text, search terms or operation keys transmitted. Call trackAnalytics only after confirmed successful business operation. Stable operation keys must survive retries; current in-memory deduplication is not durable across reloads or tabs. Server-side idempotency and actual call sites require review. Purchase requires verified payment and separate transaction dedup design; not implemented.
+
+Before approval: lint, typecheck, build; inspect GTM workspace; test refusal/acceptance/withdrawal, SPA navigation, refresh, repeated submissions, failed operations, network payloads, GA4 DebugView; ensure no production traffic from preview. No merge or production publish without owner approval.
