@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic'
 import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { trackAnalytics } from '@/lib/analytics'
 import { createClient } from '@/lib/supabase/client'
 import { safeAuthReturnPath } from '@/lib/auth/return-path'
 import { Zap, Mail, Lock, Eye, EyeOff, User, Building2, Users } from 'lucide-react'
@@ -154,6 +155,9 @@ function RegisterForm() {
       setLoading(false)
       return
     }
+
+    // Only count immediately authenticated new signups; email confirmation and OAuth need server-side evidence.
+    if (data.session && data.user && data.user.identities?.length) trackAnalytics('sign_up', data.user.id)
 
     // Upsert profile with extra data (handles case where trigger hasn't run yet)
     if (data.user) {
