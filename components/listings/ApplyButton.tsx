@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { trackAnalytics } from '@/lib/analytics'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Send, CheckCircle, XCircle } from 'lucide-react'
@@ -89,6 +90,7 @@ export default function ApplyButton({ listingId, currentUserId, existingApplicat
     })
 
     if (!error) {
+      trackAnalytics(type === 'offer' ? 'generate_lead' : 'job_application', listingId + ':' + currentUserId)
       setApplied(true)
       setAppStatus('pending')
       setShowForm(false)
