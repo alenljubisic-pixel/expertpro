@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { trackAnalytics } from '@/lib/analytics'
 import { createClient } from '@/lib/supabase/client'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -161,6 +162,7 @@ function NewListingForm() {
       return
     }
 
+    trackAnalytics('job_published', data.id)
     router.push(`/oglasi/${data.id}`)
   }
 
