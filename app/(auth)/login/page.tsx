@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic'
 import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { trackAnalytics } from '@/lib/analytics'
 import { createClient } from '@/lib/supabase/client'
 import { safeAuthReturnPath } from '@/lib/auth/return-path'
 import { Zap, Mail, Lock, Eye, EyeOff } from 'lucide-react'
@@ -32,7 +33,7 @@ function LoginForm() {
     setError('')
     setNeedsConfirmation(false)
     setResendMessage('')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) {
       if (error.code === 'email_not_confirmed') {
         setNeedsConfirmation(true)
@@ -42,6 +43,7 @@ function LoginForm() {
       }
       setLoading(false)
     } else {
+      if (data.session) trackAnalytics('login', crypto.randomUUID())
       router.replace(next)
       router.refresh()
     }
